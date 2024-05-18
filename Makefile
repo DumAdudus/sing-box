@@ -7,7 +7,7 @@ GOHOSTARCH = $(shell go env GOHOSTARCH)
 VERSION=$(shell CGO_ENABLED=0 GOOS=$(GOHOSTOS) GOARCH=$(GOHOSTARCH) go run github.com/sagernet/sing-box/cmd/internal/read_tag@latest)
 
 LDFLAGS_SHARED = $(shell cat release/LDFLAGS)
-PARAMS = -v -trimpath -ldflags "-X 'github.com/sagernet/sing-box/constant.Version=$(VERSION)' $(LDFLAGS_SHARED) -s -w -buildid="
+PARAMS = -v -trimpath -ldflags "-X 'github.com/sagernet/sing-box/constant.Version=$(VERSION)' $(LDFLAGS_SHARED) -s -w -buildid= -checklinkname=0"
 MAIN_PARAMS = $(PARAMS) -tags "$(TAGS)"
 MAIN = ./cmd/sing-box
 PREFIX ?= $(shell go env GOPATH)
@@ -86,7 +86,7 @@ update_windows_version:
 	go run ./cmd/internal/update_windows_version
 
 build_android:
-	cd ../sing-box-for-android && ./gradlew :app:clean :app:assembleOtherRelease :app:assembleOtherLegacyRelease && ./gradlew --stop
+	cd ../sing-box-for-android && ./gradlew :app:clean :app:assembleOtherRelease && ./gradlew --stop
 
 upload_android:
 	mkdir -p dist/release_android
@@ -263,13 +263,21 @@ lib_windows:
 	$(BUILD_LIBBOX) --platform windows
 
 clean:
-	rm -rf bin dist sing-box
-	rm -f $(shell go env GOPATH)/sing-box
+	rm -rf bin dist sing-box libbox.aar
 
 update:
 	git fetch
 	git reset FETCH_HEAD --hard
 	git clean -fdx
+
+sfar: clean lib_android build_android
+#lib_android: export CGO_LDFLAGS_ALLOW = -l:libcronet.a
+ROOT_DIR := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
+NEW_PATH := ${PATH}:${ROOT_DIR}/kotlinc/bin
+lib_android: export KOTLIN_HOME = ${ROOT_DIR}
+lib_android: export PATH = ${NEW_PATH}
+proto_install: export GOAMD64 = v4
+lib_install: export GOAMD64 = v4
 
 %:
 	@:
