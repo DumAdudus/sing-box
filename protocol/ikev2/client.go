@@ -71,13 +71,11 @@ type clientState struct {
 func NewClientEndpoint(ctx context.Context, router adapter.Router, logger log.ContextLogger, tag string, options option.IKEv2ClientEndpointOptions) (adapter.Endpoint, error) {
 	loopContext, cancelLoop := context.WithCancel(ctx)
 	clientEndpoint := &ClientEndpoint{
-		endpointBase: endpointBase{
-			Adapter: endpoint.NewAdapterWithDialerOptions(C.TypeIKEv2Client, tag, []string{N.NetworkTCP, N.NetworkUDP, N.NetworkICMP}, options.DialerOptions),
-			router:  router,
-			logger:  logger,
-			system:  options.System,
-			network: service.FromContext[adapter.NetworkManager](ctx),
-		},
+		Adapter:     endpoint.NewAdapterWithDialerOptions(C.TypeIKEv2Client, tag, []string{N.NetworkTCP, N.NetworkUDP, N.NetworkICMP}, options.DialerOptions),
+		router:      router,
+		logger:      logger,
+		system:      options.System,
+		network:     service.FromContext[adapter.NetworkManager](ctx),
 		ctx:         ctx,
 		loopContext: loopContext,
 		cancelLoop:  cancelLoop,

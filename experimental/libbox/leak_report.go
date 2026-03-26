@@ -54,10 +54,8 @@ func NewLeakReporter() func(leakcheck.Result) {
 		}
 		err := archiveReport(reportsDir, result.CheckedAt, func(directory string) error {
 			metadata := leakReportMetadata{
-				crashReportMetadata: crashReportMetadata{
-					reportMetadata: base,
-					CrashedAt:      result.CheckedAt.UTC().Format(time.RFC3339),
-				},
+				reportMetadata:   base,
+				CrashedAt:        result.CheckedAt.UTC().Format(time.RFC3339),
 				Kind:             "leak",
 				Reason:           result.Reason,
 				LeakedGoroutines: result.LeakedGoroutines,

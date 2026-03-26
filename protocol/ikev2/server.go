@@ -53,13 +53,11 @@ type ServerEndpoint struct {
 func NewServerEndpoint(ctx context.Context, router adapter.Router, logger log.ContextLogger, tag string, options option.IKEv2ServerEndpointOptions) (adapter.Endpoint, error) {
 	loopContext, cancelLoop := context.WithCancel(ctx)
 	serverEndpoint := &ServerEndpoint{
-		endpointBase: endpointBase{
-			Adapter: endpoint.NewAdapter(C.TypeIKEv2Server, tag, []string{N.NetworkTCP, N.NetworkUDP, N.NetworkICMP}, nil),
-			router:  router,
-			logger:  logger,
-			system:  options.System,
-			network: service.FromContext[adapter.NetworkManager](ctx),
-		},
+		Adapter:        endpoint.NewAdapter(C.TypeIKEv2Server, tag, []string{N.NetworkTCP, N.NetworkUDP, N.NetworkICMP}, nil),
+		router:         router,
+		logger:         logger,
+		system:         options.System,
+		network:        service.FromContext[adapter.NetworkManager](ctx),
 		ctx:            ctx,
 		cancelLoop:     cancelLoop,
 		options:        options,

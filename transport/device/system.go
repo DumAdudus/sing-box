@@ -82,10 +82,8 @@ func (d *systemDevice) startLocked() error {
 		return E.Cause(err, "update network interfaces")
 	}
 	interfaceDialer, err := dialer.NewDefault(d.options.Context, option.DialerOptions{
-		AbstractDialerOptions: option.AbstractDialerOptions{
-			BindInterface:      tunOptions.Name,
-			UDPFragmentDefault: true,
-		},
+		BindInterface:      tunOptions.Name,
+		UDPFragmentDefault: true,
 	})
 	if err != nil {
 		tunInterface.Close()

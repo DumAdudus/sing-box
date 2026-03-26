@@ -56,13 +56,11 @@ func NewServerEndpoint(ctx context.Context, router adapter.Router, logger log.Co
 	}
 	loopContext, cancelLoop := context.WithCancel(ctx)
 	serverEndpoint := &ServerEndpoint{
-		endpointBase: endpointBase{
-			Adapter: endpoint.NewAdapter(C.TypeOpenVPNServer, tag, []string{N.NetworkTCP, N.NetworkUDP, N.NetworkICMP}, nil),
-			router:  router,
-			logger:  logger,
-			system:  options.System,
-			network: service.FromContext[adapter.NetworkManager](ctx),
-		},
+		Adapter:        endpoint.NewAdapter(C.TypeOpenVPNServer, tag, []string{N.NetworkTCP, N.NetworkUDP, N.NetworkICMP}, nil),
+		router:         router,
+		logger:         logger,
+		system:         options.System,
+		network:        service.FromContext[adapter.NetworkManager](ctx),
 		ctx:            ctx,
 		cancelLoop:     cancelLoop,
 		options:        options,
@@ -185,11 +183,9 @@ func (s *ServerEndpoint) Start(stage adapter.StartStage, scope *adapter.Scope) e
 		if listenAddress.IsUnspecified() && s.options.BindInterface == "" && s.options.RoutingMark == 0 && s.options.NetNs == "" {
 			var dialerErr error
 			udpDialer, dialerErr = dialer.NewDefault(s.ctx, option.DialerOptions{
-				AbstractDialerOptions: option.AbstractDialerOptions{
-					ReuseAddr:          s.options.ReuseAddr,
-					UDPFragment:        s.options.UDPFragment,
-					UDPFragmentDefault: s.options.UDPFragmentDefault,
-				},
+				ReuseAddr:          s.options.ReuseAddr,
+				UDPFragment:        s.options.UDPFragment,
+				UDPFragmentDefault: s.options.UDPFragmentDefault,
 			})
 			if dialerErr != nil {
 				return dialerErr

@@ -132,7 +132,7 @@ func (d *DERPVerifyClientURLOptions) UnmarshalJSON(bytes []byte) error {
 	err := json.Unmarshal(bytes, &stringValue)
 	if err == nil {
 		*d = DERPVerifyClientURLOptions{
-			_DERPVerifyClientURLBase: _DERPVerifyClientURLBase{URL: stringValue},
+			URL: stringValue,
 		}
 		return nil
 	}
@@ -167,7 +167,7 @@ type _DERPServerOptions struct {
 type DERPServerOptions _DERPServerOptions
 
 func (o DERPServerOptions) MarshalJSON() ([]byte, error) {
-	if o == (DERPServerOptions{ServerOptions: ServerOptions{Server: o.Server}}) {
+	if o == (DERPServerOptions{Server: o.Server}) {
 		return json.Marshal(o.Server)
 	}
 	return json.Marshal(_DERPServerOptions(o))
@@ -177,7 +177,7 @@ func (o *DERPServerOptions) UnmarshalJSONContext(ctx context.Context, content []
 	var server string
 	err := json.Unmarshal(content, &server)
 	if err == nil {
-		*o = DERPServerOptions{ServerOptions: ServerOptions{Server: server}}
+		*o = DERPServerOptions{Server: server}
 		return nil
 	}
 	return json.UnmarshalContextDisallowUnknownFields(ctx, content, (*_DERPServerOptions)(o))
