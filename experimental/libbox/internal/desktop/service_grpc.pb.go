@@ -393,7 +393,7 @@ func RegisterDesktopServer(s grpc.ServiceRegistrar, srv DesktopServer) {
 	s.RegisterService(&Desktop_ServiceDesc, srv)
 }
 
-func _Desktop_GetDaemonInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_GetDaemonInfo_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -405,13 +405,13 @@ func _Desktop_GetDaemonInfo_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: Desktop_GetDaemonInfo_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).GetDaemonInfo(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_ClaimService_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_ClaimService_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -423,13 +423,13 @@ func _Desktop_ClaimService_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: Desktop_ClaimService_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).ClaimService(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_TakeOverService_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_TakeOverService_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -441,13 +441,13 @@ func _Desktop_TakeOverService_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: Desktop_TakeOverService_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).TakeOverService(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_StartOrReloadService_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_StartOrReloadService_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(wrapperspb.StringValue)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -459,13 +459,13 @@ func _Desktop_StartOrReloadService_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: Desktop_StartOrReloadService_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).StartOrReloadService(ctx, req.(*wrapperspb.StringValue))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_GetWorkingDirectory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_GetWorkingDirectory_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -477,13 +477,13 @@ func _Desktop_GetWorkingDirectory_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: Desktop_GetWorkingDirectory_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).GetWorkingDirectory(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_DestroyWorkingDirectory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_DestroyWorkingDirectory_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -495,13 +495,13 @@ func _Desktop_DestroyWorkingDirectory_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: Desktop_DestroyWorkingDirectory_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).DestroyWorkingDirectory(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_GetSecuritySettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_GetSecuritySettings_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -513,13 +513,13 @@ func _Desktop_GetSecuritySettings_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: Desktop_GetSecuritySettings_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).GetSecuritySettings(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_SetInsecureModeEnabled_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_SetInsecureModeEnabled_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(wrapperspb.BoolValue)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -531,13 +531,13 @@ func _Desktop_SetInsecureModeEnabled_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: Desktop_SetInsecureModeEnabled_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).SetInsecureModeEnabled(ctx, req.(*wrapperspb.BoolValue))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_GetReportSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_GetReportSettings_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -549,13 +549,13 @@ func _Desktop_GetReportSettings_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: Desktop_GetReportSettings_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).GetReportSettings(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_SetReportSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_SetReportSettings_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportSettings)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -567,13 +567,13 @@ func _Desktop_SetReportSettings_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: Desktop_SetReportSettings_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).SetReportSettings(ctx, req.(*ReportSettings))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_ListReports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_ListReports_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -585,13 +585,13 @@ func _Desktop_ListReports_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: Desktop_ListReports_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).ListReports(ctx, req.(*ReportRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_ReadReport_Handler(srv interface{}, stream grpc.ServerStream) error {
+func _Desktop_ReadReport_Handler(srv any, stream grpc.ServerStream) error {
 	m := new(ReportRequest)
 	if err := stream.RecvMsg(m); err != nil {
 		return err
@@ -602,7 +602,7 @@ func _Desktop_ReadReport_Handler(srv interface{}, stream grpc.ServerStream) erro
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type Desktop_ReadReportServer = grpc.ServerStreamingServer[ReportFile]
 
-func _Desktop_MarkReportRead_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_MarkReportRead_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -614,13 +614,13 @@ func _Desktop_MarkReportRead_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: Desktop_MarkReportRead_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).MarkReportRead(ctx, req.(*ReportRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_ExportReport_Handler(srv interface{}, stream grpc.ServerStream) error {
+func _Desktop_ExportReport_Handler(srv any, stream grpc.ServerStream) error {
 	m := new(ReportRequest)
 	if err := stream.RecvMsg(m); err != nil {
 		return err
@@ -631,7 +631,7 @@ func _Desktop_ExportReport_Handler(srv interface{}, stream grpc.ServerStream) er
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type Desktop_ExportReportServer = grpc.ServerStreamingServer[wrapperspb.BytesValue]
 
-func _Desktop_DeleteReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_DeleteReport_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -643,13 +643,13 @@ func _Desktop_DeleteReport_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: Desktop_DeleteReport_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).DeleteReport(ctx, req.(*ReportRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_DeleteAllReports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_DeleteAllReports_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -661,20 +661,20 @@ func _Desktop_DeleteAllReports_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: Desktop_DeleteAllReports_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).DeleteAllReports(ctx, req.(*ReportRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Desktop_ManageUSBDevices_Handler(srv interface{}, stream grpc.ServerStream) error {
+func _Desktop_ManageUSBDevices_Handler(srv any, stream grpc.ServerStream) error {
 	return srv.(DesktopServer).ManageUSBDevices(&grpc.GenericServerStream[USBRequest, USBEvent]{ServerStream: stream})
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type Desktop_ManageUSBDevicesServer = grpc.BidiStreamingServer[USBRequest, USBEvent]
 
-func _Desktop_InstallUpdate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Desktop_InstallUpdate_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(InstallUpdateRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -686,7 +686,7 @@ func _Desktop_InstallUpdate_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: Desktop_InstallUpdate_FullMethodName,
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DesktopServer).InstallUpdate(ctx, req.(*InstallUpdateRequest))
 	}
 	return interceptor(ctx, in, info, handler)

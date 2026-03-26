@@ -839,11 +839,9 @@ func (c *CommandClient) StartNetworkQualityTest(configURL string, outboundTag st
 
 	streamCtx, cancel := context.WithCancel(parentCtx)
 	session := &NetworkQualityTestSession{
-		streamSession: streamSession{
-			ctx:       streamCtx,
-			cancel:    cancel,
-			closeDone: make(chan struct{}),
-		},
+		ctx:       streamCtx,
+		cancel:    cancel,
+		closeDone: make(chan struct{}),
 	}
 
 	failStart := func(cause error, message string) (*NetworkQualityTestSession, error) {
@@ -908,11 +906,9 @@ func (c *CommandClient) StartSTUNTest(server string, outboundTag string, handler
 
 	streamCtx, cancel := context.WithCancel(parentCtx)
 	session := &STUNTestSession{
-		streamSession: streamSession{
-			ctx:       streamCtx,
-			cancel:    cancel,
-			closeDone: make(chan struct{}),
-		},
+		ctx:       streamCtx,
+		cancel:    cancel,
+		closeDone: make(chan struct{}),
 	}
 
 	failStart := func(cause error, message string) (*STUNTestSession, error) {
@@ -1245,13 +1241,11 @@ func (c *CommandClient) StartTailscaleSSHSession(options TailscaleSSHOptions, ha
 	}
 
 	session := &TailscaleSSHSession{
-		streamSession: streamSession{
-			ctx:       streamCtx,
-			cancel:    cancel,
-			closeDone: make(chan struct{}),
-		},
-		inputCh:  make(chan []byte, 8),
-		resizeCh: make(chan tailscaleSSHResize, 1),
+		ctx:       streamCtx,
+		cancel:    cancel,
+		closeDone: make(chan struct{}),
+		inputCh:   make(chan []byte, 8),
+		resizeCh:  make(chan tailscaleSSHResize, 1),
 	}
 
 	var sendGroup sync.WaitGroup
@@ -1337,12 +1331,10 @@ func (c *CommandClient) ProvideUSBDevices(handler USBProviderHandler) (*USBProvi
 	}
 
 	session := &USBProviderSession{
-		streamSession: streamSession{
-			ctx:       streamCtx,
-			cancel:    cancel,
-			closeDone: make(chan struct{}),
-		},
-		stream: stream,
+		ctx:       streamCtx,
+		cancel:    cancel,
+		closeDone: make(chan struct{}),
+		stream:    stream,
 	}
 
 	c.receiveStream(&session.streamSession, func() func() {
@@ -1414,11 +1406,9 @@ func (c *CommandClient) DownloadTaildropFile(endpointTag string, name string, de
 	}
 
 	session := &TaildropDownloadSession{
-		streamSession: streamSession{
-			ctx:       streamCtx,
-			cancel:    cancel,
-			closeDone: make(chan struct{}),
-		},
+		ctx:       streamCtx,
+		cancel:    cancel,
+		closeDone: make(chan struct{}),
 	}
 
 	c.receiveStream(&session.streamSession, func() func() {
